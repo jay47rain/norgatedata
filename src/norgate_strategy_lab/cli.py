@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 
+from .anti_spin import AntiSpinController, AntiSpinError, load_json, validate_authority
 from .config import load_config
 from .data.norgate import NorgateProvider, NorgateUnavailableError
 from .data.synthetic import SyntheticProvider
@@ -56,6 +57,16 @@ def _parser() -> argparse.ArgumentParser:
     forward.add_argument("--ledger", default="forward/v2_ledger.csv")
     forward.add_argument("--provider", choices=["norgate", "synthetic"], default=None)
     forward.add_argument("--workers", type=int, default=8)
+
+    anti_spin = subcommands.add_parser(
+        "anti-spin",
+        help="Validate development contracts and record deterministic anti-spin decisions",
+    )
+    anti_spin.add_argument("action", choices=("authority", "admit", "record", "status"))
+    anti_spin.add_argument("--authority", default=".ai/program-goal.json")
+    anti_spin.add_argument("--contract", default=".ai/tasks/current.json")
+    anti_spin.add_argument("--ledger", default=".ai/runs/progress.jsonl")
+    anti_spin.add_argument("--event", help="JSON event path required by record")
     return parser
 
 
@@ -77,6 +88,43 @@ def _load_market_data(config, provider_name: str, workers: int):
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+
+    if args.command == "anti-spin":
+        try:
+            if args.action == "authority":
+                goal = validate_authority(load_json(args.authority))
+                result = {
+                    "state": "AUTHORITY_VALID",
+                    "program_goal_id": goal["id"],
+                    "immutable_hash": goal["immutable_hash"],
+                }
+            else:
+                contract_path = args.contract if args.action in {"admit", "record"} else None
+                controller = AntiSpinController.from_paths(
+                    args.authority,
+                    contract_path,
+                    args.ledger,
+                )
+                if args.action == "admit":
+                    result = controller.admit().as_dict()
+                elif args.action == "record":
+                    if not args.event:
+                        raise AntiSpinError("--event is required for the record action")
+                    result = controller.record_event(load_json(args.event))
+                else:
+                    result = controller.status()
+        except (AntiSpinError, OSError, json.JSONDecodeError) as exc:
+            print(
+                json.dumps(
+                    {"state": "REJECTED", "reason": str(exc)},
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+            return 3
+        print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+        return 0
+
     config = load_config(args.config)
 
     if args.command == "research-v2":

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jay47rain/norgatedata/.ai/task-contract.schema.json",
+  "title": "Norgate Strategy Lab AI Task Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "program_goal_ref",
+    "criterion_states",
+    "active_outcome",
+    "time_dependency",
+    "acquisition",
+    "anti_spin"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "program_goal_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "authority_source_type",
+        "authority_source_ref",
+        "authority_version",
+        "immutable_hash"
+      ],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "authority_source_type": {"enum": ["user_request", "repo_authoritative_state", "approved_external_policy"]},
+        "authority_source_ref": {"type": "string", "minLength": 1},
+        "authority_version": {"type": "integer", "minimum": 1},
+        "immutable_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "criterion_states": {
+      "type": "object",
+      "additionalProperties": {"enum": ["unsatisfied", "satisfied", "blocked"]}
+    },
+    "active_outcome": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "work_class",
+            "capability_delta",
+            "contributes_to",
+            "why_now",
+            "critical_path_delta",
+            "named_consumer",
+            "decision_enabled",
+            "opportunity_cost",
+            "done_when",
+            "retire_when",
+            "null_action_comparison",
+            "goal_fingerprint",
+            "scope"
+          ]
+        }
+      ]
+    },
+    "time_dependency": {
+      "type": "object",
+      "required": ["not_before", "trigger_mode", "active_wait_allowed", "max_poll_attempts"]
+    },
+    "acquisition": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "named_consumer",
+        "decision_after_capture",
+        "max_capture_attempts",
+        "retire_after_capture",
+        "repeat_campaign_allowed"
+      ]
+    },
+    "anti_spin": {
+      "type": "object",
+      "required": [
+        "max_post_completion_steps",
+        "max_steps_without_goal_gap_delta",
+        "max_same_fingerprint_streak",
+        "max_outcomes_without_program_criterion_delta",
+        "max_opportunistic_maintenance_outcomes_while_scheduled_external"
+      ]
+    }
+  }
+}

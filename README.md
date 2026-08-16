@@ -100,3 +100,27 @@ V1 的 2025–2026 holdout 已經看過，不能再拿來調參。V2 以 `config
 ```
 
 詳細邊界與研究依據見 [`docs/V2_PROTOCOL.md`](docs/V2_PROTOCOL.md)。
+
+## AI development anti-spin loop
+
+The repository has a deterministic control plane for future AI development work.
+It validates the authority-locked Program Goal, compares work with
+`STOP_OR_SCHEDULE`, records tamper-evident evidence and stops repeated work.
+
+Run the stable verification entry points from PowerShell:
+
+```powershell
+.\scripts\verify-focused.ps1
+.\scripts\verify-required.ps1
+```
+
+Inspect the current authority and ledger without modifying research data:
+
+```powershell
+.\run_lab.cmd anti-spin authority
+.\run_lab.cmd anti-spin status
+```
+
+Read `AGENTS.md` and `docs/ai/CURRENT_STATE.md` before editing. A passing
+verifier yields at most `READY_FOR_REVIEW`; it never merges, pushes, deploys,
+retunes a rejected strategy or authorizes an order.

@@ -1,0 +1,44 @@
+{
+  "active_outcome_id": "AO-ANTI-SPIN-P0-003",
+  "criterion_id": "AC-P0-CONTROL-LOOP",
+  "step_id": "S1-CANONICAL-EVIDENCE-HASH",
+  "changed_files": [
+    ".ai/tasks/current.json",
+    ".ai/retired-outcomes/AO-ANTI-SPIN-P0-003.event.json",
+    "docs/ai/CURRENT_STATE.md",
+    "src/norgate_strategy_lab/anti_spin.py",
+    "tests/test_anti_spin.py"
+  ],
+  "tests_weakened": false,
+  "required_flow_defect": true,
+  "step_progress": [
+    "artifact_delta",
+    "evidence_delta",
+    "error_delta",
+    "decision_delta"
+  ],
+  "goal_progress": [
+    "criterion_satisfied",
+    "required_runner_passed",
+    "cross_checkout_authority_fixed"
+  ],
+  "goal_gap_delta": 1,
+  "program_criterion_delta": 1,
+  "requested_outcome_state": "RETIRED_SUCCESS",
+  "criteria_satisfied": [
+    "AC-P0-CONTROL-LOOP"
+  ],
+  "verification": {
+    "command": "powershell -ExecutionPolicy Bypass -File scripts/verify-required.ps1",
+    "reproduction_before": "LF_HASH differs from CRLF_HASH for identical guide text",
+    "reproduction_after": "CANONICAL_MATCH=True",
+    "exit_code": 0,
+    "tests_required": true,
+    "tests_collected": 24,
+    "real_runner_evidence": true,
+    "focused_tests_collected": 17,
+    "compiled": true,
+    "authority_valid": true,
+    "ledger_integrity_before_append": "VALID"
+  }
+}
