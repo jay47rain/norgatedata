@@ -59,13 +59,21 @@ class V3PreregistrationTests(unittest.TestCase):
             item["candidate_count"]
             for item in self.trials["admitted_not_evaluated"]
         )
-        self.assertEqual(completed, 144)
+        self.assertEqual(completed, 150)
+        self.assertEqual(admitted, 0)
         self.assertEqual(completed, self.trials["completed_candidate_trials"])
-        self.assertEqual(completed + admitted, 150)
         self.assertEqual(
-            completed + admitted,
+            completed,
             self.trials["candidate_trials_if_v3_runs_once"],
         )
+        v3 = next(
+            item
+            for item in self.trials["completed_protocols"]
+            if item["protocol_id"] == "US_EQ_V3_20260816"
+        )
+        self.assertEqual(v3["status"], "NO_FORWARD_CANDIDATE_AND_RETIRE_V3")
+        self.assertEqual(v3["attempts"], 1)
+        self.assertIn("post-2024 not loaded", v3["holdout_status"])
         self.assertFalse(self.trials["policy"]["hidden_trials_allowed"])
 
     def test_signal_is_distinct_and_fail_closed(self):

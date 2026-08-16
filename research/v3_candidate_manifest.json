@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "protocol_id": "US_EQ_V3_20260816",
+  "protocol_hash": "ab31319e3820318ae8af19bf916398b27c171a3e53be80e4367eeab745ad1ccc",
+  "candidate_hash": "761291678ebab2c6a4018f668da43631c5cc67a16868ba1fd0cf2d60cbc2adc8",
+  "sealed_at": "2026-08-16T21:43:34.775682",
+  "sealed_for_forward": false,
+  "status": "NO_FORWARD_CANDIDATE_AND_RETIRE_V3",
+  "candidate": {
+    "family": "breadth_confirmed_absolute_trend",
+    "asset_trend_lookback": 252,
+    "breadth_threshold": 0.55,
+    "benchmark_sma": 200,
+    "rebalance": "M",
+    "candidate_id": "v3__breadth_confirmed_absolute_trend__lb252__breadth55__sma200__M"
+  },
+  "development_data_start": "2005-01-01T00:00:00",
+  "development_data_end": "2024-12-31T00:00:00",
+  "forbidden_for_selection_start": "2025-01-01",
+  "earliest_forward_observation_start": "2026-08-17",
+  "candidate_count_reported": 6,
+  "development_metrics": {
+    "days": 5033,
+    "total_return": 7.3457531595213545,
+    "cagr": 0.11208339571770654,
+    "annual_volatility": 0.19564894988244963,
+    "sharpe": 0.6411799422610852,
+    "sortino": 0.9020765755989133,
+    "max_drawdown": -0.5027710645982805,
+    "calmar": 0.2229312774935892,
+    "annual_turnover": 1.911970072687724,
+    "entries": 5444
+  },
+  "benchmark_development_metrics": {
+    "days": 5033,
+    "total_return": 6.065148830413818,
+    "cagr": 0.10284662246704102,
+    "annual_volatility": 0.19031826652081466,
+    "sharpe": 0.6097675904572455,
+    "sortino": 0.8577295541763306,
+    "max_drawdown": -0.5518917441368103,
+    "calmar": 0.18635289177572117,
+    "annual_turnover": 0.0,
+    "entries": 0
+  },
+  "gate_checks": {
+    "median_information_ratio": true,
+    "worst_information_ratio": false,
+    "positive_excess_cagr_fold_rate": true,
+    "median_fold_sharpe": true,
+    "median_annual_turnover": true,
+    "development_max_drawdown": false
+  },
+  "execution_authority": {
+    "mode": "FORWARD_OBSERVATION_ONLY",
+    "paper_orders_enabled": false,
+    "live_orders_enabled": false,
+    "order_authorized": false
+  }
+}

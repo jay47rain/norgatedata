@@ -62,7 +62,8 @@
         "src/norgate_strategy_lab/v3.py",
         "src/norgate_strategy_lab/v3_one_shot.py",
         "src/norgate_strategy_lab/v3_reporting.py",
-        "tests/test_v3.py"
+        "tests/test_v3.py",
+        "tests/test_v3_preregistration.py"
       ],
       "forbidden_paths": [
         "config/research.toml",

@@ -2,15 +2,20 @@
 
 - Program Goal: PG-US-EQ-V3-EXEC-001
 - Authority version: 3
-- State: STEP_ACCEPTED / PRE_EVALUATION_READY
-- Active Outcome: AO-US-EQ-V3-IMPLEMENT-RUN-001
-- Criterion AC-V3-ONE-SHOT-DECISION: unsatisfied
-- Completed Atomic Step: S1-IMPLEMENT-FROZEN-V3
+- State: READY_FOR_REVIEW / RETIRED_SUCCESS
+- Retired Outcome: AO-US-EQ-V3-IMPLEMENT-RUN-001
+- Criterion AC-V3-ONE-SHOT-DECISION: satisfied
+- Completed Atomic Steps: S1-IMPLEMENT-FROZEN-V3 and S2-RUN-V3-ONCE
 - V3 protocol: US_EQ_V3_20260816 / immutable hash ab31319e3820318ae8af19bf916398b27c171a3e53be80e4367eeab745ad1ccc
-- V3 one-shot state: NOT_STARTED / attempts 0
-- Research trial budget: 144 completed candidates; 6 admitted but not evaluated
+- V3 terminal decision: NO_FORWARD_CANDIDATE_AND_RETIRE_V3
+- V3 one-shot state: COMPLETED / attempts 1 of 1
+- Research trial budget: 150 completed candidates; no admitted unevaluated candidate remains
 - Checkout: agent/v2-forward-research
+- Pre-evaluation commit: a90ca78e5d8e6732e15b207dc5b22ecf8bf7272a
+- Evaluation evidence: Norgate data through 2024-12-31 only; 1,131 symbols; all 6 candidates; 10 folds each; post-2024 selection access false.
+- Gate result: 4 passed and 2 failed (worst information ratio and development maximum drawdown), therefore no forward candidate.
 - Required evidence: compile passed; V3 6/6, focused 17/17 and all-project 35/35 tests passed.
-- Ledger: 5 valid hash-chained records after S1 append; Outcome remains active.
-- Research boundary: V1/V2 evidence is unchanged; V3 preregistration is unchanged; orders remain unauthorized.
-- Next action: create the local pre-evaluation commit, verify its hash, then invoke research-v3 exactly once. No push is authorized.
+- One-shot evidence: the only evaluation completed; a second invocation was rejected before Norgate initialization and left state unchanged.
+- Ledger: 6 valid hash-chained records after S2 append; Outcome is terminal.
+- Research boundary: V1/V2 evidence and frozen V3 preregistration are unchanged; forward observation and orders remain unauthorized.
+- Next action: stop. No V3 rerun, retune, forward observation, push, merge, deploy, or order action is authorized.

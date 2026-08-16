@@ -16,17 +16,18 @@
       "status": "NO_FORWARD_CANDIDATE",
       "selection_window": "2000-01-01 through 2024-12-31",
       "holdout_status": "post-2024 not loaded for V2 selection"
-    }
-  ],
-  "admitted_not_evaluated": [
+    },
     {
       "protocol_id": "US_EQ_V3_20260816",
       "candidate_count": 6,
-      "status": "PREREGISTERED_NOT_RUN",
-      "selection_window": "2000-01-01 through 2024-12-31"
+      "status": "NO_FORWARD_CANDIDATE_AND_RETIRE_V3",
+      "selection_window": "2000-01-01 through 2024-12-31; scored after the frozen 5-year warm-up",
+      "holdout_status": "post-2024 not loaded for V3 selection",
+      "attempts": 1
     }
   ],
-  "completed_candidate_trials": 144,
+  "admitted_not_evaluated": [],
+  "completed_candidate_trials": 150,
   "candidate_trials_if_v3_runs_once": 150,
   "policy": {
     "hidden_trials_allowed": false,
