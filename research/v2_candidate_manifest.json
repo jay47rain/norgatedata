@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "protocol_id": "US_EQ_V2_20260816",
+  "protocol_hash": "d5e0ec9b5446ac9c016c24d65b696c309caaad2924a047b1b9ce0fd0a652aacf",
+  "candidate_hash": "bf745b1ee8fa4c3ef9b2e1ab43f75c12425e73ed627df1e3dae964d4657a82ec",
+  "sealed_at": "2026-08-16T19:42:17.876796",
+  "sealed_for_forward": false,
+  "status": "NO_FORWARD_CANDIDATE",
+  "candidate": {
+    "family": "defensive_momentum",
+    "top_n": 40,
+    "trend_window": 200,
+    "rebalance": "M",
+    "candidate_id": "v2__defensive_momentum__top40__trend200__M"
+  },
+  "development_data_start": "2005-01-01T00:00:00",
+  "development_data_end": "2024-12-31T00:00:00",
+  "forbidden_for_selection_start": "2025-01-01",
+  "forward_observation_start": "2026-08-17",
+  "development_metrics": {
+    "days": 5033,
+    "total_return": 3.5436240721338255,
+    "cagr": 0.07873764832375785,
+    "annual_volatility": 0.15597354340925837,
+    "sharpe": 0.5642309852588467,
+    "sortino": 0.7802502044823905,
+    "max_drawdown": -0.3689984639600139,
+    "calmar": 0.21338204901657845,
+    "annual_turnover": 8.938979310619011,
+    "entries": 3782
+  },
+  "benchmark_development_metrics": {
+    "days": 5033,
+    "total_return": 6.065148830413818,
+    "cagr": 0.10284662246704102,
+    "annual_volatility": 0.19031826652081466,
+    "sharpe": 0.6097675904572455,
+    "sortino": 0.8577295541763306,
+    "max_drawdown": -0.5518917441368103,
+    "calmar": 0.18635289177572117,
+    "annual_turnover": 0.0,
+    "entries": 0
+  },
+  "gate_checks": {
+    "median_information_ratio": false,
+    "worst_information_ratio": false,
+    "positive_excess_cagr_fold_rate": false,
+    "median_fold_sharpe": true,
+    "median_annual_turnover": false,
+    "development_max_drawdown": false
+  },
+  "execution_authority": {
+    "mode": "FORWARD_OBSERVATION_ONLY",
+    "paper_orders_enabled": false,
+    "live_orders_enabled": false,
+    "order_authorized": false
+  }
+}
