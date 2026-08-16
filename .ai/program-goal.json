@@ -1,30 +1,31 @@
 {
   "schema_version": 1,
   "program_goal": {
-    "id": "PG-ANTI-SPIN-P0-001",
+    "id": "PG-US-EQ-V3-PREREG-001",
     "authority": {
       "source_type": "user_request",
-      "source_ref": "request:2026-08-16:apply-repository-anti-spin-guide",
-      "version": 1,
-      "approved_at": "2026-08-16T20:00:00+08:00",
-      "evidence_path": "AI\u958b\u767c\u9632\u7a7a\u8f49\u9589\u74b0\u5efa\u7f6e\u5efa\u8b70.md",
-      "evidence_sha256": "17149194e0a8a18bdec0f4630dafedfd02cfafbf6bc4dba6b2f6155bf3f05f2d"
+      "source_ref": "request:2026-08-16:push-and-continue-next-step",
+      "version": 2,
+      "approved_at": "2026-08-16T20:57:02+08:00",
+      "evidence_path": "docs/ai/authority/2026-08-16-v3-preregistration.md",
+      "evidence_sha256": "db8063da2ffe711b934ef154d81f887ef482286ad3d760ad6374e9c3f1fd88f3"
     },
-    "outcome": "The repository has a deterministic P0 anti-spin controller, append-only recovery ledger and stable verification runners that stop unauthorized, non-contributing, unsafe, waiting-only and spinning AI development work.",
+    "outcome": "The repository contains one frozen, implementation-ready V3 protocol for point-in-time breadth-confirmed absolute trend, with explicit cumulative trial accounting, supporting and counter evidence, leakage exclusions, pass/fail gates, and zero V3 evaluation runs.",
     "acceptance_criteria": [
       {
-        "id": "AC-P0-CONTROL-LOOP",
-        "condition": "The real required runner executes non-zero tests and proves authority locking, STOP_OR_SCHEDULE, scheduled zero-polling, scope/test safety, Step/Program spin stops, terminal Outcome locking and ledger integrity.",
-        "evidence": "scripts/verify-required.ps1 exits 0, reports at least 24 tests, CLI authority/status checks pass, and a terminal ledger record is hash-valid."
+        "id": "AC-V3-PREREG-FROZEN",
+        "condition": "The V3 protocol fixes exactly six candidates, selection data through 2024-12-31, post-2024 exclusion, point-in-time fields, costs, execution lag, scoring, forward gates, trial accounting, counter evidence and fail-closed retirement rules before any V3 evaluation.",
+        "evidence": "tests/test_v3_preregistration.py and scripts/verify-required.ps1 pass; authority and ledger remain valid; no V3 engine, output or evaluation artifact exists."
       }
     ],
     "non_goals": [
-      "Build a multi-agent platform",
-      "Automatically merge, push or deploy",
-      "Change V1/V2 research results or lower strategy gates",
-      "Authorize paper or live trading"
+      "Run or tune V3 on Norgate or synthetic market data",
+      "Change V1/V2 protocols, results, gates or manifests",
+      "Use current-only fundamentals as historical features",
+      "Authorize paper or live orders",
+      "Merge the Draft PR"
     ],
-    "priority_or_backlog_reference": "Explicit user request on 2026-08-16",
-    "immutable_hash": "eee0957d8fb328673f2242030a3837e53d7fde4b5ecb648731a7945b2e65f90e"
+    "priority_or_backlog_reference": "Explicit user request to push and continue the next bounded step on 2026-08-16",
+    "immutable_hash": "f22d0703a8a9e8a0d133d80fdd5eaa5e30aea0b02e13c52814186360cafdd448"
   }
 }

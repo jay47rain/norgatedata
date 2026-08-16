@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "registry_id": "US_EQ_RESEARCH_TRIALS_20260816",
+  "counting_unit": "fully specified candidate evaluated on any shared development fold set",
+  "completed_protocols": [
+    {
+      "protocol_id": "US_EQ_V1_20260816",
+      "candidate_count": 132,
+      "status": "NO_VALID_STRATEGY",
+      "selection_window": "2000-01-01 through the pre-holdout boundary",
+      "holdout_status": "2025-2026 consumed"
+    },
+    {
+      "protocol_id": "US_EQ_V2_20260816",
+      "candidate_count": 12,
+      "status": "NO_FORWARD_CANDIDATE",
+      "selection_window": "2000-01-01 through 2024-12-31",
+      "holdout_status": "post-2024 not loaded for V2 selection"
+    }
+  ],
+  "admitted_not_evaluated": [
+    {
+      "protocol_id": "US_EQ_V3_20260816",
+      "candidate_count": 6,
+      "status": "PREREGISTERED_NOT_RUN",
+      "selection_window": "2000-01-01 through 2024-12-31"
+    }
+  ],
+  "completed_candidate_trials": 144,
+  "candidate_trials_if_v3_runs_once": 150,
+  "policy": {
+    "hidden_trials_allowed": false,
+    "same_window_retune_after_failure_allowed": false,
+    "repeat_v3_campaign_allowed": false,
+    "passing_candidate_status": "FORWARD_OBSERVATION_CANDIDATE_ONLY",
+    "trading_authorized": false
+  }
+}

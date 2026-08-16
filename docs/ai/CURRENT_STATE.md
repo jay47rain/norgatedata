@@ -1,16 +1,16 @@
 # Current State
 
-- Program Goal: PG-ANTI-SPIN-P0-001
-- Authority version: 1
+- Program Goal: PG-US-EQ-V3-PREREG-001
+- Authority version: 2
 - State: READY_FOR_REVIEW
 - Active Outcome: none
-- Criterion AC-P0-CONTROL-LOOP: satisfied
-- Retired Outcome: AO-ANTI-SPIN-P0-001 / RETIRED_SUCCESS
-- Retired Defect Repair: AO-ANTI-SPIN-P0-002 / RETIRED_SUCCESS
-- Retired Portability Repair: AO-ANTI-SPIN-P0-003 / RETIRED_SUCCESS
+- Criterion AC-V3-PREREG-FROZEN: satisfied
+- Retired Outcome: AO-US-EQ-V3-PREREG-001 / RETIRED_SUCCESS
+- V3 protocol: US_EQ_V3_20260816 / PREREGISTERED_NOT_RUN
+- Research trial budget: 144 completed candidates; 6 admitted but not evaluated
 - Checkout: agent/v2-forward-research
-- Required evidence: compile passed; 24/24 tests passed; authority and ledger valid.
-- Defect evidence: post-completion rejection stays inactive; LF/CRLF authority hashes match canonically.
-- Ledger: 3 hash-chained terminal records; active_outcome_id is null.
-- Research boundary: V2 remains NO_FORWARD_CANDIDATE and orders remain unauthorized.
-- Next action: human diff review only. No automatic follow-up Outcome is admitted.
+- Required evidence: compile passed; 29/29 tests passed; authority and ledger valid.
+- Decision enabled: GO_IMPLEMENT_V3_ONCE under a new explicit Outcome.
+- Ledger: 4 hash-chained terminal records after event append; active_outcome_id is null.
+- Research boundary: V1/V2 evidence is unchanged; no V3 data was evaluated; orders remain unauthorized.
+- Next action: review the frozen V3 protocol. Implementation/evaluation requires a new explicit Outcome; no automatic follow-up is admitted.
