@@ -1,0 +1,50 @@
+{
+  "active_outcome_id": "AO-ANTI-SPIN-P0-001",
+  "criterion_id": "AC-P0-CONTROL-LOOP",
+  "step_id": "S3-REQUIRED-RUNNER",
+  "changed_files": [
+    "AGENTS.md",
+    ".ai/program-goal.json",
+    ".ai/task-contract.schema.json",
+    ".ai/tasks/current.json",
+    ".ai/retired-outcomes/AO-ANTI-SPIN-P0-001.event.json",
+    "docs/ai/PROJECT_CONTEXT.md",
+    "docs/ai/DEVELOPMENT_LOOP.md",
+    "docs/ai/VERIFICATION.md",
+    "docs/ai/CURRENT_STATE.md",
+    "scripts/verify-focused.ps1",
+    "scripts/verify-required.ps1",
+    "src/norgate_strategy_lab/anti_spin.py",
+    "src/norgate_strategy_lab/cli.py",
+    "tests/test_anti_spin.py",
+    "README.md"
+  ],
+  "tests_weakened": false,
+  "step_progress": [
+    "artifact_delta",
+    "evidence_delta",
+    "decision_delta"
+  ],
+  "goal_progress": [
+    "criterion_satisfied",
+    "required_runner_passed",
+    "observable_control_plane_available"
+  ],
+  "goal_gap_delta": 1,
+  "program_criterion_delta": 1,
+  "requested_outcome_state": "RETIRED_SUCCESS",
+  "criteria_satisfied": [
+    "AC-P0-CONTROL-LOOP"
+  ],
+  "verification": {
+    "command": "powershell -ExecutionPolicy Bypass -File scripts/verify-required.ps1",
+    "exit_code": 0,
+    "tests_required": true,
+    "tests_collected": 24,
+    "real_runner_evidence": true,
+    "focused_tests_collected": 17,
+    "compiled": true,
+    "authority_valid": true,
+    "ledger_integrity_before_append": "VALID"
+  }
+}

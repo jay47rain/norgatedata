@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "protocol_id": "US_EQ_V3_20260816",
+  "registered_on": "2026-08-16",
+  "status": "PREREGISTERED_NOT_RUN",
+  "purpose": "Select at most one price-only, long-or-cash candidate for future observation; never authorize paper or live trading.",
+  "prior_research_disclosure": {
+    "v1_candidates": 132,
+    "v1_status": "NO_VALID_STRATEGY_AND_HOLDOUT_CONSUMED",
+    "v2_candidates": 12,
+    "v2_status": "NO_FORWARD_CANDIDATE",
+    "planned_v3_candidates": 6,
+    "cumulative_candidates_if_run_once": 150,
+    "same_window_retune_after_failure": false
+  },
+  "data_boundary": {
+    "development_data_start": "2000-01-01",
+    "development_data_end": "2024-12-31",
+    "forbidden_for_selection_start": "2025-01-01",
+    "earliest_forward_observation_start": "2026-08-17",
+    "universe": "S&P 500 Current & Past with point-in-time membership",
+    "benchmark": "SPY total-return-adjusted series",
+    "allowed_fields": [
+      "total-return-adjusted close",
+      "unadjusted close",
+      "volume",
+      "point-in-time S&P 500 membership",
+      "SPY total-return-adjusted close"
+    ],
+    "forbidden_fields": [
+      "current-only fundamentals used historically",
+      "future index membership",
+      "post-2024 returns or metrics",
+      "V1 holdout results as a V3 parameter selector"
+    ]
+  },
+  "hypothesis": {
+    "family": "breadth_confirmed_absolute_trend",
+    "economic_mechanism": "Own-return trend persistence may continue under under-reaction, while broad participation and a positive benchmark trend filter attempt to avoid isolated or bear-market signals.",
+    "distinct_from_v1_v2": "V3 performs no cross-sectional return ranking and has no top-N winner selection. Each security is independently eligible on the sign of its own lagged return, while aggregate breadth and the benchmark moving average control long-versus-cash exposure.",
+    "supporting_evidence": [
+      {
+        "citation": "Moskowitz, Ooi, and Pedersen (2012), Time Series Momentum",
+        "url": "https://doi.org/10.1016/j.jfineco.2011.11.003",
+        "scope_note": "Evidence is strongest across futures and equity indexes, so constituent-level transfer remains a hypothesis to test."
+      },
+      {
+        "citation": "Han, Yang, and Zhou (2013), A New Anomaly: The Cross-Sectional Profitability of Technical Analysis",
+        "url": "https://doi.org/10.1017/S0022109013000586",
+        "scope_note": "Supports preregistering moving-average timing on stock portfolios, not assuming this exact V3 implementation is profitable."
+      }
+    ],
+    "counter_evidence": [
+      {
+        "citation": "Huang, Li, Wang, and Zhou (2020), Time series momentum: Is it there?",
+        "url": "https://doi.org/10.1016/j.jfineco.2019.08.004",
+        "scope_note": "Finds weak asset-by-asset predictability and warns that apparent performance may not require true time-series predictability."
+      },
+      {
+        "citation": "Harvey, Liu, and Zhu (2016), ... and the Cross-Section of Expected Returns",
+        "url": "https://doi.org/10.1093/rfs/hhv059",
+        "scope_note": "Requires cumulative trial disclosure and a fixed small grid because repeated tests inflate false discoveries."
+      }
+    ]
+  },
+  "signal_and_portfolio": {
+    "signal_observation": "month-end close",
+    "asset_absolute_trend": "total-return-adjusted close at t divided by close at t-lookback minus one; eligible only when strictly positive",
+    "breadth": "positive-trend eligible members divided by all price-and-liquidity eligible point-in-time members",
+    "benchmark_regime": "SPY total-return-adjusted close strictly above its 200-session simple moving average",
+    "active_regime": "benchmark_regime is true and breadth is at least the candidate threshold",
+    "active_weights": "equal weight across positive-trend eligible members, clipped at 0.02 per security with unused weight held as cash",
+    "inactive_weights": "100 percent cash",
+    "rebalance": "monthly",
+    "execution_lag_sessions": 1,
+    "minimum_universe_count": 100,
+    "minimum_price": 5.0,
+    "average_dollar_volume_window": 20,
+    "minimum_average_dollar_volume": 20000000.0,
+    "commission_bps_one_way": 1.0,
+    "slippage_bps_one_way": 4.0,
+    "cash_return_assumption": 0.0,
+    "volatility_scaling": false,
+    "short_sales": false
+  },
+  "fixed_grid": {
+    "asset_trend_lookback_sessions": [126, 200, 252],
+    "breadth_thresholds": [0.45, 0.55],
+    "benchmark_sma_sessions": 200,
+    "candidate_count": 6
+  },
+  "validation": {
+    "warmup_years": 5,
+    "fold_years": 2,
+    "minimum_fold_days": 200,
+    "selection_score": "median_information_ratio + 0.25*worst_information_ratio - 0.25*information_ratio_dispersion + 2*median_excess_cagr + 0.10*median_sharpe - 0.01*median_annual_turnover",
+    "benchmark": "SPY total return",
+    "all_candidates_reported": true
+  },
+  "forward_gate": {
+    "median_information_ratio_min": 0.0,
+    "worst_information_ratio_min": -0.75,
+    "positive_excess_cagr_fold_rate_min": 0.60,
+    "median_fold_sharpe_min": 0.60,
+    "median_annual_turnover_max": 6.0,
+    "development_max_drawdown_min": -0.30,
+    "all_checks_required": true
+  },
+  "terminal_decision": {
+    "pass": "FORWARD_OBSERVATION_CANDIDATE_ONLY",
+    "fail": "NO_FORWARD_CANDIDATE_AND_RETIRE_V3",
+    "on_error": "FAILED_BUDGET_AND_RETIRE_V3",
+    "rerun_same_window_after_terminal": false,
+    "parameter_change_after_first_evaluation": false,
+    "post_2024_selection_access": false
+  },
+  "execution_authority": {
+    "simulation_only": true,
+    "paper_orders_enabled": false,
+    "live_orders_enabled": false
+  },
+  "data_source_reference": "https://norgatedata.com/data-content-tables.php"
+}

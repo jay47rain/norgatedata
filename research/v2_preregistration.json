@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "protocol_id": "US_EQ_V2_20260816",
+  "registered_on": "2026-08-16",
+  "purpose": "Select at most one price-only candidate for forward observation, not paper or live trading.",
+  "v1_holdout_consumed_through": "2026-08-14",
+  "development_data_start": "2000-01-01",
+  "development_data_end": "2024-12-31",
+  "forbidden_for_selection_start": "2025-01-01",
+  "forward_observation_start": "2026-08-17",
+  "universe": "S&P 500 Current & Past with point-in-time membership",
+  "benchmark": "SPY total-return-adjusted series",
+  "candidate_families": {
+    "intermediate_momentum": "Cross-sectional return from approximately month 12 to month 7.",
+    "multi_horizon_momentum": "Equal average of cross-sectional ranks for 3, 6, and 12 month returns, skipping the latest month.",
+    "defensive_momentum": "Fixed 70 percent 12-1 momentum rank plus 30 percent inverse 63-day volatility rank."
+  },
+  "fixed_grid": {
+    "top_counts": [20, 40],
+    "trend_windows": [126, 200],
+    "rebalance": "monthly",
+    "candidate_count": 12
+  },
+  "portfolio_rules": {
+    "weighting": "equal weight",
+    "maximum_position_weight": 0.05,
+    "target_volatility": 0.15,
+    "volatility_window_days": 63,
+    "exposure_update": "monthly only",
+    "gross_exposure_range": [0.5, 1.0],
+    "commission_bps": 1.0,
+    "slippage_bps": 4.0,
+    "signal_execution_lag_sessions": 1
+  },
+  "validation": {
+    "warmup_years": 5,
+    "fold_years": 2,
+    "minimum_fold_days": 200,
+    "selection_score": "median_information_ratio + 0.25*worst_information_ratio - 0.25*information_ratio_dispersion + 2*median_excess_cagr + 0.10*median_sharpe - 0.01*median_annual_turnover"
+  },
+  "forward_gate": {
+    "median_information_ratio_min": 0.0,
+    "worst_information_ratio_min": -0.75,
+    "positive_excess_cagr_fold_rate_min": 0.60,
+    "median_fold_sharpe_min": 0.50,
+    "median_annual_turnover_max": 8.0,
+    "development_max_drawdown_min": -0.35
+  },
+  "execution_authority": {
+    "simulation_only": true,
+    "paper_orders_enabled": false,
+    "live_orders_enabled": false
+  },
+  "research_references": [
+    "Moskowitz, Ooi, and Pedersen (2012), Time Series Momentum",
+    "Novy-Marx (2012), Is Momentum Really Momentum?",
+    "Barroso and Santa-Clara (2015), Momentum Has Its Moments",
+    "Harvey, Liu, and Zhu (2016), ... and the Cross-Section of Expected Returns"
+  ]
+}

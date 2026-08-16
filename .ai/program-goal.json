@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "program_goal": {
+    "id": "PG-US-EQ-V3-EXEC-001",
+    "authority": {
+      "source_type": "user_request",
+      "source_ref": "request:2026-08-16:explicit-authority-v3-approval",
+      "version": 3,
+      "approved_at": "2026-08-16T21:22:51+08:00",
+      "evidence_path": "docs/ai/authority/2026-08-16-v3-implement-once.md",
+      "evidence_sha256": "e537e076738d5659eac104c3d8e1a8992ec72a4191b4a4f4076178124460ab03"
+    },
+    "outcome": "The frozen US_EQ_V3_20260816 protocol is implemented, verified, committed before evaluation, and evaluated exactly once on Norgate development data through 2024-12-31, producing a hash-bound terminal pass, fail, or budget-failure decision with no order authority.",
+    "acceptance_criteria": [
+      {
+        "id": "AC-V3-ONE-SHOT-DECISION",
+        "condition": "The implementation exactly enforces the six frozen candidates, point-in-time fields, one-session lag, costs, gates and data boundary; a persistent one-shot guard permits at most one Norgate attempt; the attempt reports every candidate and terminally updates the trial registry without changing V3 parameters or authorizing orders.",
+        "evidence": "Focused V3 tests and scripts/verify-required.ps1 pass; a pre-evaluation local commit exists; the one-shot state, candidate manifest, ignored run artifacts and append-only progress ledger agree on the terminal decision; a second run is rejected."
+      }
+    ],
+    "non_goals": [
+      "Change research/v3_preregistration.json or any frozen V3 parameter",
+      "Run V3 more than once on Norgate development data",
+      "Use data from 2025-01-01 onward for selection",
+      "Change V1/V2 protocols, evidence, gates or manifests",
+      "Authorize or place paper/live orders",
+      "Push, merge or deploy"
+    ],
+    "priority_or_backlog_reference": "Explicit user approval to switch to authority v3 and run the frozen V3 protocol once on 2026-08-16",
+    "immutable_hash": "371fc6fbfa8ef8527b0487bba98866a41ecd4c9fd753fd52b0ee5d8ae02ee955"
+  }
+}

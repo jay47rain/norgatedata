@@ -1,0 +1,56 @@
+{
+  "active_outcome_id": "AO-US-EQ-V3-IMPLEMENT-RUN-001",
+  "criterion_id": "AC-V3-ONE-SHOT-DECISION",
+  "step_id": "S1-IMPLEMENT-FROZEN-V3",
+  "changed_files": [
+    ".ai/events/AO-US-EQ-V3-IMPLEMENT-RUN-001.S1.event.json",
+    ".ai/program-goal.json",
+    ".ai/retired-outcomes/AO-US-EQ-V3-IMPLEMENT-RUN-001.contract.json",
+    ".ai/retired-program-goals/PG-US-EQ-V3-PREREG-001.json",
+    ".ai/runs/progress.jsonl",
+    ".ai/tasks/current.json",
+    "config/v3.toml",
+    "docs/ai/CURRENT_STATE.md",
+    "docs/ai/authority/2026-08-16-v3-implement-once.md",
+    "research/v3_evaluation_state.json",
+    "src/norgate_strategy_lab/cli.py",
+    "src/norgate_strategy_lab/v3.py",
+    "src/norgate_strategy_lab/v3_one_shot.py",
+    "src/norgate_strategy_lab/v3_reporting.py",
+    "tests/test_v3.py"
+  ],
+  "tests_weakened": false,
+  "required_flow_defect": false,
+  "step_progress": [
+    "artifact_delta",
+    "evidence_delta",
+    "decision_delta",
+    "error_delta"
+  ],
+  "goal_progress": [
+    "frozen_v3_implementation_verified",
+    "one_shot_guard_verified",
+    "pre_evaluation_state_not_started",
+    "full_test_suite_passed"
+  ],
+  "goal_gap_delta": 1,
+  "program_criterion_delta": 0,
+  "criteria_satisfied": [],
+  "verification": {
+    "command": "scripts/verify-focused.ps1; scripts/verify-required.ps1; python -m unittest tests.test_v3 -v",
+    "exit_code": 0,
+    "tests_required": true,
+    "tests_collected": 35,
+    "focused_anti_spin_tests_collected": 17,
+    "focused_v3_tests_collected": 6,
+    "real_runner_evidence": true,
+    "compiled": true,
+    "authority_valid": true,
+    "ledger_integrity_before_append": "VALID",
+    "protocol_hash": "ab31319e3820318ae8af19bf916398b27c171a3e53be80e4367eeab745ad1ccc",
+    "v3_state": "NOT_STARTED",
+    "v3_attempts": 0,
+    "norgate_evaluation_runs": 0,
+    "order_authorized": false
+  }
+}

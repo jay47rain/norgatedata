@@ -1,0 +1,31 @@
+[data]
+provider = "norgate"
+watchlist = "S&P 500 Current & Past"
+index_name = "S&P 500"
+benchmark_symbol = "SPY"
+start_date = "2000-01-01"
+end_date = "2024-12-31"
+max_symbols = 0
+cache_dir = "data/cache"
+
+[portfolio]
+initial_capital = 100000.0
+min_price = 5.0
+min_average_dollar_volume = 20000000.0
+liquidity_window = 20
+max_position_weight = 0.02
+commission_bps = 1.0
+slippage_bps = 4.0
+
+[validation]
+holdout_years = 0
+warmup_years = 5
+test_years = 2
+minimum_test_days = 200
+
+[risk]
+target_volatility = 1.0
+maximum_gross_exposure = 1.0
+minimum_gross_exposure = 0.0
+volatility_window = 20
+maximum_drawdown_stop = 1.0

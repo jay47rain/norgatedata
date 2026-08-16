@@ -84,3 +84,43 @@ python -m unittest discover -s tests -v
 ```
 
 本專案只快取你本機已授權的 Norgate 資料到 `data/cache/`；該資料夾與所有研究輸出已由 `.gitignore` 排除，不應上傳或分享原始資料。
+
+## V2：凍結舊 holdout 後的前瞻研究
+
+V1 的 2025–2026 holdout 已經看過，不能再拿來調參。V2 以 `config/v2.toml` 與 `research/v2_preregistration.json` 固定 12 個低週轉候選，選擇資料強制截止於 2024-12-31：
+
+```powershell
+.\run_lab.cmd research-v2
+```
+
+若所有開發期門檻通過，系統只會封存一個 `FORWARD_OBSERVATION_CANDIDATE`。2026-08-17 之後可記錄前瞻觀測；仍不送出 paper 或真實訂單：
+
+```powershell
+.\run_lab.cmd forward-v2
+```
+
+詳細邊界與研究依據見 [`docs/V2_PROTOCOL.md`](docs/V2_PROTOCOL.md)。
+
+## AI development anti-spin loop
+
+The repository has a deterministic control plane for future AI development work.
+It validates the authority-locked Program Goal, compares work with
+`STOP_OR_SCHEDULE`, records tamper-evident evidence and stops repeated work.
+
+Run the stable verification entry points from PowerShell:
+
+```powershell
+.\scripts\verify-focused.ps1
+.\scripts\verify-required.ps1
+```
+
+Inspect the current authority and ledger without modifying research data:
+
+```powershell
+.\run_lab.cmd anti-spin authority
+.\run_lab.cmd anti-spin status
+```
+
+Read `AGENTS.md` and `docs/ai/CURRENT_STATE.md` before editing. A passing
+verifier yields at most `READY_FOR_REVIEW`; it never merges, pushes, deploys,
+retunes a rejected strategy or authorizes an order.

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "protocol_id": "US_EQ_V3_20260816",
+  "protocol_hash": "ab31319e3820318ae8af19bf916398b27c171a3e53be80e4367eeab745ad1ccc",
+  "status": "COMPLETED",
+  "attempts": 1,
+  "started_at": "2026-08-16T13:43:11.850717+00:00",
+  "finished_at": "2026-08-16T13:43:34.803819+00:00",
+  "terminal_decision": "NO_FORWARD_CANDIDATE_AND_RETIRE_V3",
+  "candidate_manifest_hash": "77758a964a6350b012c9ce985243390cb388adcd7ecb28e123a7d325f1487aaa",
+  "error_signature": null,
+  "order_authorized": false
+}

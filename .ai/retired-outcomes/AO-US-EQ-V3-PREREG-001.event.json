@@ -1,0 +1,53 @@
+{
+  "active_outcome_id": "AO-US-EQ-V3-PREREG-001",
+  "criterion_id": "AC-V3-PREREG-FROZEN",
+  "step_id": "S1-FREEZE-V3-PREREGISTRATION",
+  "changed_files": [
+    ".ai/program-goal.json",
+    ".ai/research-trial-budget.json",
+    ".ai/retired-outcomes/AO-US-EQ-V3-PREREG-001.contract.json",
+    ".ai/retired-outcomes/AO-US-EQ-V3-PREREG-001.event.json",
+    ".ai/retired-program-goals/PG-ANTI-SPIN-P0-001.json",
+    ".ai/runs/progress.jsonl",
+    ".ai/tasks/current.json",
+    "docs/V3_PROTOCOL.md",
+    "docs/ai/CURRENT_STATE.md",
+    "docs/ai/authority/2026-08-16-v3-preregistration.md",
+    "research/v3_preregistration.json",
+    "tests/test_v3_preregistration.py"
+  ],
+  "tests_weakened": false,
+  "required_flow_defect": false,
+  "step_progress": [
+    "artifact_delta",
+    "evidence_delta",
+    "decision_delta"
+  ],
+  "goal_progress": [
+    "criterion_satisfied",
+    "required_runner_passed",
+    "v3_preregistered_without_evaluation",
+    "cumulative_trial_budget_disclosed"
+  ],
+  "goal_gap_delta": 1,
+  "program_criterion_delta": 1,
+  "requested_outcome_state": "RETIRED_SUCCESS",
+  "criteria_satisfied": [
+    "AC-V3-PREREG-FROZEN"
+  ],
+  "verification": {
+    "command": "powershell -ExecutionPolicy Bypass -File scripts/verify-required.ps1",
+    "reproduction_before": "No distinct V3 protocol or cumulative candidate-trial registry existed.",
+    "reproduction_after": "Exactly six V3 candidates are frozen, 144 completed trials reconcile, and V3 remains PREREGISTERED_NOT_RUN.",
+    "exit_code": 0,
+    "tests_required": true,
+    "tests_collected": 29,
+    "real_runner_evidence": true,
+    "v3_protocol_tests_collected": 5,
+    "compiled": true,
+    "authority_valid": true,
+    "ledger_integrity_before_append": "VALID",
+    "v3_market_data_loaded": false,
+    "v3_evaluation_runs": 0
+  }
+}

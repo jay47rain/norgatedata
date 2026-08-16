@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "task_id": "TASK-ANTI-SPIN-P0-002",
+  "program_goal_ref": {
+    "id": "PG-ANTI-SPIN-P0-001",
+    "authority_source_type": "user_request",
+    "authority_source_ref": "request:2026-08-16:apply-repository-anti-spin-guide",
+    "authority_version": 1,
+    "immutable_hash": "eee0957d8fb328673f2242030a3837e53d7fde4b5ecb648731a7945b2e65f90e"
+  },
+  "criterion_states": {
+    "AC-P0-CONTROL-LOOP": "unsatisfied"
+  },
+  "active_outcome": {
+    "id": "AO-ANTI-SPIN-P0-002",
+    "work_class": "defect_repair",
+    "priority_source": "criterion_blocker",
+    "backlog_item_id": null,
+    "capability_delta": "A rejected post-completion event cannot reactivate a retired Outcome in status.",
+    "contributes_to": "AC-P0-CONTROL-LOOP",
+    "why_now": "A fresh temporary-ledger reproduction showed active_outcome_id=AO-001 after a correct POST_COMPLETION_STEP rejection.",
+    "critical_path_delta": "Restores the completed-Outcome lock required by AC-P0-CONTROL-LOOP.",
+    "named_consumer": "Codex and future repository development sessions",
+    "decision_enabled": "Trust status.active_outcome_id=null after every post-completion attempt.",
+    "opportunity_cost": "One focused assertion, one minimal status fix and one required verification run.",
+    "done_when": [
+      "The existing post-completion test records a rejected event and status remains inactive",
+      "Focused and required runners pass",
+      "A second hash-valid terminal ledger record retires this repair"
+    ],
+    "non_goals": [
+      "Change event admission rules",
+      "Add UI or reporting",
+      "Retune V1/V2 or authorize orders"
+    ],
+    "retire_when": [
+      "All done_when evidence is accepted",
+      "The reproduction is falsified",
+      "The two-attempt repair budget is exhausted"
+    ],
+    "reopen_only_if": [
+      "A new reproducible terminal-state recovery defect exists",
+      "A new downstream development consumer exists",
+      "The user requests a new observable control capability"
+    ],
+    "reopen_evidence": "repro: SECOND_STATE=REJECTED and ACTIVE_AFTER_REJECT=AO-001 on a temporary ledger",
+    "null_action_comparison": {
+      "selected": "EXECUTE",
+      "reason": "Stopping would leave a proven path that reactivates completed work; the fix is bounded to status derivation and one focused assertion.",
+      "evidence_ref": "repro:2026-08-16:post-completion-status-reactivation"
+    },
+    "goal_fingerprint": {
+      "user_behavior": "Future AI work stops instead of inventing adjacent work when no admissible Outcome exists.",
+      "primary_artifact": "Deterministic anti-spin Controller and append-only ledger",
+      "input_or_data_window": "Authority-locked repository development contracts and evidence events",
+      "downstream_consumer": "Codex and future repository development sessions",
+      "decision_enabled": "Reproducible admission, stop, schedule, spin and review decisions"
+    },
+    "scope": {
+      "allowed_paths": [
+        ".ai/",
+        "docs/ai/CURRENT_STATE.md",
+        "src/norgate_strategy_lab/anti_spin.py",
+        "tests/test_anti_spin.py"
+      ],
+      "forbidden_paths": [
+        "data/cache/",
+        "artifacts/",
+        "config/",
+        "research/",
+        "forward/"
+      ],
+      "allowed_operations": [
+        "read",
+        "apply_patch",
+        "compile",
+        "test",
+        "local_cli_verification",
+        "local_commit"
+      ]
+    },
+    "constraints": [
+      "Do not alter the first terminal ledger record",
+      "Do not weaken tests or research/order controls",
+      "Do not push, merge, deploy or authorize orders"
+    ],
+    "budget": {
+      "max_executor_attempts_per_step": 2,
+      "max_replans_per_step": 1,
+      "command_timeout_seconds": 300
+    }
+  },
+  "time_dependency": {
+    "not_before": null,
+    "trigger_mode": "none",
+    "active_wait_allowed": false,
+    "max_poll_attempts": 0
+  },
+  "acquisition": {
+    "enabled": false,
+    "named_consumer": null,
+    "decision_after_capture": [],
+    "max_capture_attempts": 0,
+    "retire_after_capture": true,
+    "repeat_campaign_allowed": false
+  },
+  "anti_spin": {
+    "max_post_completion_steps": 0,
+    "max_steps_without_goal_gap_delta": 2,
+    "require_new_evidence_to_reopen": true,
+    "max_same_fingerprint_streak": 2,
+    "max_outcomes_without_program_criterion_delta": 2,
+    "max_outcomes_while_scheduled_external": 0,
+    "reject_parent_goal_laundering": true,
+    "require_null_action_comparison": true,
+    "max_opportunistic_maintenance_outcomes_while_scheduled_external": 0,
+    "max_maintenance_active_time_ratio": 0.15
+  }
+}

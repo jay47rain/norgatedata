@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "task_id": "TASK-ANTI-SPIN-P0-001",
+  "program_goal_ref": {
+    "id": "PG-ANTI-SPIN-P0-001",
+    "authority_source_type": "user_request",
+    "authority_source_ref": "request:2026-08-16:apply-repository-anti-spin-guide",
+    "authority_version": 1,
+    "immutable_hash": "eee0957d8fb328673f2242030a3837e53d7fde4b5ecb648731a7945b2e65f90e"
+  },
+  "criterion_states": {
+    "AC-P0-CONTROL-LOOP": "unsatisfied"
+  },
+  "active_outcome": {
+    "id": "AO-ANTI-SPIN-P0-001",
+    "work_class": "delivery",
+    "priority_source": "user",
+    "backlog_item_id": null,
+    "capability_delta": "Future AI development work receives deterministic admit, reject, stop, schedule and terminal decisions with tamper-evident evidence.",
+    "contributes_to": "AC-P0-CONTROL-LOOP",
+    "why_now": "The user explicitly requested the repository-native anti-spin loop and the baseline has no external Controller.",
+    "critical_path_delta": "Creates the sole required control plane and verification runner for AC-P0-CONTROL-LOOP.",
+    "named_consumer": "Codex and future repository development sessions",
+    "decision_enabled": "Admit one bounded Outcome or stop/schedule it using reproducible evidence.",
+    "opportunity_cost": "One bounded P0 implementation and required verification run; no strategy retuning.",
+    "done_when": [
+      "Focused Controller tests pass with a non-zero count",
+      "Required runner passes all project tests and CLI authority/status checks",
+      "A hash-valid terminal ledger record reports READY_FOR_REVIEW"
+    ],
+    "non_goals": [
+      "Multi-agent orchestration",
+      "Automatic merge, push or deploy",
+      "V2 retuning or order authorization"
+    ],
+    "retire_when": [
+      "All done_when evidence is accepted",
+      "The Controller hypothesis is validly falsified",
+      "Only an external blocker remains",
+      "The attempt budget is exhausted"
+    ],
+    "reopen_only_if": [
+      "A new reproducible Controller defect exists",
+      "A new downstream development consumer exists",
+      "The user requests a new observable control capability"
+    ],
+    "null_action_comparison": {
+      "selected": "EXECUTE",
+      "reason": "Stopping would leave AC-P0-CONTROL-LOOP entirely unsatisfied; the existing repository has no Controller, task contract or stable anti-spin runner.",
+      "evidence_ref": "baseline:git-tree-before-TASK-ANTI-SPIN-P0-001"
+    },
+    "goal_fingerprint": {
+      "user_behavior": "Future AI work stops instead of inventing adjacent work when no admissible Outcome exists.",
+      "primary_artifact": "Deterministic anti-spin Controller and append-only ledger",
+      "input_or_data_window": "Authority-locked repository development contracts and evidence events",
+      "downstream_consumer": "Codex and future repository development sessions",
+      "decision_enabled": "Reproducible admission, stop, schedule, spin and review decisions"
+    },
+    "scope": {
+      "allowed_paths": [
+        "AGENTS.md",
+        ".ai/",
+        "docs/ai/",
+        "scripts/",
+        "src/norgate_strategy_lab/anti_spin.py",
+        "src/norgate_strategy_lab/cli.py",
+        "tests/test_anti_spin.py",
+        "README.md"
+      ],
+      "forbidden_paths": [
+        "data/cache/",
+        "artifacts/",
+        "config/",
+        "research/v2_candidate_manifest.json",
+        "research/v2_preregistration.json",
+        "forward/v2_ledger.csv"
+      ],
+      "allowed_operations": [
+        "read",
+        "apply_patch",
+        "compile",
+        "test",
+        "local_cli_verification",
+        "local_commit"
+      ]
+    },
+    "constraints": [
+      "Do not weaken existing strategy or safety tests",
+      "Do not read licensed Norgate cache for this Outcome",
+      "Do not push, merge, deploy or authorize orders"
+    ],
+    "budget": {
+      "max_executor_attempts_per_step": 3,
+      "max_replans_per_step": 1,
+      "command_timeout_seconds": 300
+    }
+  },
+  "time_dependency": {
+    "not_before": null,
+    "trigger_mode": "none",
+    "active_wait_allowed": false,
+    "max_poll_attempts": 0
+  },
+  "acquisition": {
+    "enabled": false,
+    "named_consumer": null,
+    "decision_after_capture": [],
+    "max_capture_attempts": 0,
+    "retire_after_capture": true,
+    "repeat_campaign_allowed": false
+  },
+  "anti_spin": {
+    "max_post_completion_steps": 0,
+    "max_steps_without_goal_gap_delta": 2,
+    "require_new_evidence_to_reopen": true,
+    "max_same_fingerprint_streak": 2,
+    "max_outcomes_without_program_criterion_delta": 2,
+    "max_outcomes_while_scheduled_external": 0,
+    "reject_parent_goal_laundering": true,
+    "require_null_action_comparison": true,
+    "max_opportunistic_maintenance_outcomes_while_scheduled_external": 0,
+    "max_maintenance_active_time_ratio": 0.15
+  }
+}
