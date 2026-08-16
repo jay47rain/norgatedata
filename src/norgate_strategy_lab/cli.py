@@ -16,6 +16,14 @@ from .reporting import write_report
 from .validation import run_research
 from .v2 import V2BacktestEngine, load_preregistration, run_v2_research
 from .v2_reporting import write_v2_report
+from .v3 import (
+    V3BacktestEngine,
+    load_v3_preregistration,
+    run_v3_research,
+    validate_v3_protocol,
+)
+from .v3_one_shot import V3OneShotError, V3OneShotGuard
+from .v3_reporting import write_v3_report
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -47,6 +55,26 @@ def _parser() -> argparse.ArgumentParser:
     v2.add_argument("--provider", choices=["norgate", "synthetic"], default=None)
     v2.add_argument("--workers", type=int, default=8)
     v2.add_argument("--output", default="artifacts")
+
+    v3 = subcommands.add_parser(
+        "research-v3",
+        help="Run the frozen V3 protocol exactly once on Norgate data",
+    )
+    v3.add_argument("--v3-config", default="config/v3.toml")
+    v3.add_argument(
+        "--preregistration",
+        default="research/v3_preregistration.json",
+    )
+    v3.add_argument(
+        "--state",
+        default="research/v3_evaluation_state.json",
+    )
+    v3.add_argument(
+        "--result-manifest",
+        default="research/v3_candidate_manifest.json",
+    )
+    v3.add_argument("--workers", type=int, default=8)
+    v3.add_argument("--output", default="artifacts")
 
     forward = subcommands.add_parser(
         "forward-v2",
@@ -126,6 +154,72 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     config = load_config(args.config)
+
+    if args.command == "research-v3":
+        v3_config = load_config(args.v3_config)
+        protocol = load_v3_preregistration(args.preregistration)
+        try:
+            validate_v3_protocol(protocol, v3_config)
+        except (KeyError, TypeError, ValueError) as exc:
+            print(f"ERROR: V3 preflight rejected: {exc}", file=sys.stderr)
+            return 3
+        if v3_config.data.provider != "norgate":
+            print("ERROR: V3 one-shot evaluation requires Norgate", file=sys.stderr)
+            return 3
+
+        guard = V3OneShotGuard(args.state, args.preregistration)
+        try:
+            guard.begin()
+        except V3OneShotError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 3
+
+        try:
+            data = _load_market_data(v3_config, "norgate", args.workers)
+            engine = V3BacktestEngine(
+                data,
+                v3_config.portfolio,
+                v3_config.risk,
+                protocol,
+            )
+            outcome = run_v3_research(
+                engine,
+                v3_config.validation,
+                protocol,
+            )
+            output_dir, manifest = write_v3_report(
+                outcome,
+                data,
+                v3_config,
+                args.preregistration,
+                args.result_manifest,
+                args.output,
+            )
+            final_state = guard.complete(outcome.status, manifest)
+        except Exception as exc:
+            final_state = guard.fail(exc)
+            print(
+                json.dumps(
+                    {
+                        "status": final_state["terminal_decision"],
+                        "state": final_state["status"],
+                        "error_signature": final_state["error_signature"],
+                        "order_authorized": False,
+                    },
+                    indent=2,
+                ),
+                file=sys.stderr,
+            )
+            return 2
+
+        print(f"STATUS={outcome.status}")
+        print(f"OUTPUT={output_dir.resolve()}")
+        print(f"REPORT={(output_dir / 'report.md').resolve()}")
+        print(f"SEALED_FOR_FORWARD={manifest['sealed_for_forward']}")
+        print(f"CANDIDATE_MANIFEST={Path(args.result_manifest).resolve()}")
+        print(f"ONE_SHOT_STATE={final_state['status']}")
+        print("ORDER_AUTHORIZED=False")
+        return 0
 
     if args.command == "research-v2":
         v2_config = load_config(args.v2_config)

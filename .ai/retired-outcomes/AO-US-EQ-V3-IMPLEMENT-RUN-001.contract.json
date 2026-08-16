@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "task_id": "TASK-US-EQ-V3-IMPLEMENT-RUN-001",
+  "program_goal_ref": {
+    "id": "PG-US-EQ-V3-EXEC-001",
+    "authority_source_type": "user_request",
+    "authority_source_ref": "request:2026-08-16:explicit-authority-v3-approval",
+    "authority_version": 3,
+    "immutable_hash": "371fc6fbfa8ef8527b0487bba98866a41ecd4c9fd753fd52b0ee5d8ae02ee955"
+  },
+  "criterion_states": {
+    "AC-V3-ONE-SHOT-DECISION": "unsatisfied"
+  },
+  "active_outcome": {
+    "id": "AO-US-EQ-V3-IMPLEMENT-RUN-001",
+    "work_class": "research_execution",
+    "capability_delta": "Implements the frozen V3 protocol and converts its six admitted trials into one terminal, non-repeatable Norgate development decision.",
+    "contributes_to": "AC-V3-ONE-SHOT-DECISION",
+    "why_now": "The user explicitly approved authority v3 after reviewing the authority-root change, and Norgate preflight confirms the required local service, databases and 1,300-symbol watchlist are available.",
+    "critical_path_delta": "Closes the next strategy-discovery gap with one bounded result instead of another unregistered tuning loop.",
+    "named_consumer": "The V3 terminal candidate manifest and future forward-observation admission decision",
+    "decision_enabled": "FORWARD_OBSERVATION_CANDIDATE_ONLY, NO_FORWARD_CANDIDATE_AND_RETIRE_V3, or FAILED_BUDGET_AND_RETIRE_V3",
+    "opportunity_cost": "One implementation pass, one full local Norgate data capture, and exactly six frozen candidate evaluations; no parameter replan or rerun.",
+    "done_when": [
+      "V3 mechanics and one-shot guard pass focused and required tests",
+      "Implementation and non-started one-shot state are committed before the Norgate attempt",
+      "Exactly one Norgate attempt evaluates all six frozen candidates through 2024-12-31",
+      "Terminal state, manifest, trial budget and ledger agree",
+      "A second invocation is rejected without loading market data"
+    ],
+    "retire_when": [
+      "A terminal pass or fail decision is recorded",
+      "The one allowed attempt encounters an error and is marked FAILED_BUDGET_AND_RETIRE_V3",
+      "The frozen implementation cannot be verified within two executor attempts",
+      "Required local data becomes externally unavailable after preflight"
+    ],
+    "null_action_comparison": {
+      "selected": "EXECUTE",
+      "reason": "Stopping preserves safety but leaves the already frozen six-candidate protocol unevaluated; preflight is green and the persistent one-shot guard bounds the only material risk.",
+      "evidence_ref": "request:2026-08-16:explicit-authority-v3-approval plus doctor:2026-08-16:package-1.0.77-watchlist-1300-ok"
+    },
+    "goal_fingerprint": {
+      "user_behavior": "A maintainer receives one reproducible terminal V3 decision and cannot silently rerun or retune it.",
+      "primary_artifact": "research/v3_evaluation_state.json and research/v3_candidate_manifest.json",
+      "input_or_data_window": "Norgate point-in-time S&P 500 Current & Past from 2000-01-01 through 2024-12-31, one attempt",
+      "downstream_consumer": "The V3 terminal candidate manifest and future forward-observation admission decision",
+      "decision_enabled": "One terminal V3 pass, fail, or budget-failure decision"
+    },
+    "scope": {
+      "allowed_paths": [
+        ".ai/",
+        "artifacts/",
+        "config/v3.toml",
+        "data/cache/",
+        "docs/V3_RESULT.md",
+        "docs/ai/CURRENT_STATE.md",
+        "docs/ai/authority/",
+        "README.md",
+        "research/v3_candidate_manifest.json",
+        "research/v3_evaluation_state.json",
+        "src/norgate_strategy_lab/cli.py",
+        "src/norgate_strategy_lab/v3.py",
+        "src/norgate_strategy_lab/v3_one_shot.py",
+        "src/norgate_strategy_lab/v3_reporting.py",
+        "tests/test_v3.py"
+      ],
+      "forbidden_paths": [
+        "config/research.toml",
+        "config/v2.toml",
+        "forward/",
+        "research/v2_preregistration.json",
+        "research/v2_candidate_manifest.json",
+        "research/v3_preregistration.json",
+        "src/norgate_strategy_lab/v2.py",
+        "src/norgate_strategy_lab/v2_reporting.py"
+      ],
+      "allowed_operations": [
+        "read",
+        "apply_patch",
+        "compile",
+        "test",
+        "local_cli_verification",
+        "local_norgate_capture_once",
+        "six_candidate_evaluation_once",
+        "local_commit"
+      ]
+    },
+    "constraints": [
+      "Do not modify the frozen V3 preregistration",
+      "Do not start the Norgate attempt before implementation verification and a local pre-evaluation commit",
+      "Do not retry after RUNNING, COMPLETED or FAILED_BUDGET state",
+      "Do not load post-2024 data for selection",
+      "Do not alter V1/V2 evidence or gates",
+      "Do not authorize or place paper/live orders",
+      "Do not push, merge or deploy"
+    ],
+    "budget": {
+      "max_executor_attempts_per_step": 2,
+      "max_replans_per_step": 1,
+      "command_timeout_seconds": 1800
+    }
+  },
+  "time_dependency": {
+    "not_before": null,
+    "trigger_mode": "none",
+    "active_wait_allowed": false,
+    "max_poll_attempts": 0
+  },
+  "acquisition": {
+    "enabled": true,
+    "named_consumer": "The one-shot V3 development evaluator",
+    "decision_after_capture": [
+      "FORWARD_OBSERVATION_CANDIDATE_ONLY",
+      "NO_FORWARD_CANDIDATE_AND_RETIRE_V3",
+      "FAILED_BUDGET_AND_RETIRE_V3"
+    ],
+    "max_capture_attempts": 1,
+    "retire_after_capture": true,
+    "repeat_campaign_allowed": false
+  },
+  "anti_spin": {
+    "max_post_completion_steps": 0,
+    "max_steps_without_goal_gap_delta": 2,
+    "require_new_evidence_to_reopen": true,
+    "max_same_fingerprint_streak": 2,
+    "max_outcomes_without_program_criterion_delta": 2,
+    "max_outcomes_while_scheduled_external": 0,
+    "reject_parent_goal_laundering": true,
+    "require_null_action_comparison": true,
+    "max_opportunistic_maintenance_outcomes_while_scheduled_external": 0,
+    "max_maintenance_active_time_ratio": 0.15
+  }
+}

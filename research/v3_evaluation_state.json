@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "protocol_id": "US_EQ_V3_20260816",
+  "protocol_hash": "ab31319e3820318ae8af19bf916398b27c171a3e53be80e4367eeab745ad1ccc",
+  "status": "NOT_STARTED",
+  "attempts": 0,
+  "started_at": null,
+  "finished_at": null,
+  "terminal_decision": null,
+  "candidate_manifest_hash": null,
+  "error_signature": null,
+  "order_authorized": false
+}
