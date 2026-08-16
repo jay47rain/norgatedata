@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "norgate-strategy-lab"
+version = "0.1.0"
+description = "Survivorship-bias-aware US equity strategy research using Norgate Data"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "norgatedata>=1.0.77,<2",
+]
+
+[project.scripts]
+norgate-lab = "norgate_strategy_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

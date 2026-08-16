@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Norgate data is licensed local data. Never commit caches or exports.
+data/cache/
+artifacts/
+
+# Local overrides
+config/local.toml
+.env
